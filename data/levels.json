@@ -5,30 +5,508 @@
       "title": "Затишна кімната",
       "image": "assets/images/level1.jpeg",
       "catsPerRound": 10,
-      "jitter": 0.035,
+      "jitter": 0.025,
       "spawnSpots": [
-        { "id": "spot-01", "name": "Лівий верхній кут", "x": 0.05, "y": 0.14, "radius": 34, "bodyColor": "#2d2542", "earColor": "#4a3f6b", "stripeColor": "#1d172b", "scale": 0.64, "opacity": 0.82, "rotation": -6 },
-        { "id": "spot-02", "name": "Верхня полиця шафи", "x": 0.15, "y": 0.28, "radius": 34, "bodyColor": "#351e07", "earColor": "#5f370e", "stripeColor": "#241304", "scale": 0.62, "opacity": 0.85, "rotation": 0 },
-        { "id": "spot-03", "name": "Середня полиця шафи", "x": 0.17, "y": 0.46, "radius": 34, "bodyColor": "#351e07", "earColor": "#5f370e", "stripeColor": "#241304", "scale": 0.62, "opacity": 0.85, "rotation": 4 },
-        { "id": "spot-04", "name": "Нижня полиця шафи", "x": 0.16, "y": 0.65, "radius": 34, "bodyColor": "#351e07", "earColor": "#5f370e", "stripeColor": "#241304", "scale": 0.62, "opacity": 0.85, "rotation": -4 },
-        { "id": "spot-05", "name": "Біля крісла", "x": 0.23, "y": 0.58, "radius": 34, "bodyColor": "#295282", "earColor": "#3182ce", "stripeColor": "#1e3a5f", "scale": 0.65, "opacity": 0.80, "rotation": -8 },
-        { "id": "spot-06", "name": "Підлокітник крісла", "x": 0.29, "y": 0.64, "radius": 34, "bodyColor": "#244770", "earColor": "#3182ce", "stripeColor": "#172e4a", "scale": 0.64, "opacity": 0.82, "rotation": 6 },
-        { "id": "spot-07", "name": "Карниз вікна", "x": 0.36, "y": 0.10, "radius": 32, "bodyColor": "#9c6615", "earColor": "#d69e2e", "stripeColor": "#744210", "scale": 0.58, "opacity": 0.82, "rotation": 0 },
-        { "id": "spot-08", "name": "Ліворуч від вікна", "x": 0.40, "y": 0.32, "radius": 34, "bodyColor": "#2e2742", "earColor": "#4a3f6b", "stripeColor": "#1f1a2e", "scale": 0.64, "opacity": 0.80, "rotation": -5 },
-        { "id": "spot-09", "name": "Лівий дах за вікном", "x": 0.41, "y": 0.41, "radius": 32, "bodyColor": "#171e29", "earColor": "#2d3748", "stripeColor": "#0d1117", "scale": 0.60, "opacity": 0.84, "rotation": 0 },
-        { "id": "spot-10", "name": "Центральний дах", "x": 0.50, "y": 0.36, "radius": 32, "bodyColor": "#232d3d", "earColor": "#4a5568", "stripeColor": "#141a24", "scale": 0.60, "opacity": 0.84, "rotation": 5 },
-        { "id": "spot-11", "name": "Правий дах за вікном", "x": 0.61, "y": 0.40, "radius": 32, "bodyColor": "#171e29", "earColor": "#2d3748", "stripeColor": "#0d1117", "scale": 0.60, "opacity": 0.84, "rotation": -4 },
-        { "id": "spot-12", "name": "Край килима зліва", "x": 0.28, "y": 0.82, "radius": 36, "bodyColor": "#9e2626", "earColor": "#e53e3e", "stripeColor": "#741b1b", "scale": 0.66, "opacity": 0.80, "rotation": 10 },
-        { "id": "spot-13", "name": "Під столом зліва", "x": 0.46, "y": 0.74, "radius": 34, "bodyColor": "#522b09", "earColor": "#744210", "stripeColor": "#381d05", "scale": 0.64, "opacity": 0.82, "rotation": 0 },
-        { "id": "spot-14", "name": "Під столом справа", "x": 0.57, "y": 0.76, "radius": 34, "bodyColor": "#522b09", "earColor": "#744210", "stripeColor": "#381d05", "scale": 0.64, "opacity": 0.82, "rotation": -5 },
-        { "id": "spot-15", "name": "Край килима внизу", "x": 0.52, "y": 0.88, "radius": 36, "bodyColor": "#9e2626", "earColor": "#e53e3e", "stripeColor": "#741b1b", "scale": 0.66, "opacity": 0.80, "rotation": 7 },
-        { "id": "spot-16", "name": "Крона монстери", "x": 0.72, "y": 0.48, "radius": 32, "bodyColor": "#276749", "earColor": "#48bb78", "stripeColor": "#1c4532", "scale": 0.60, "opacity": 0.82, "rotation": 0 },
-        { "id": "spot-17", "name": "Біля горщика вазона", "x": 0.73, "y": 0.64, "radius": 32, "bodyColor": "#9c4221", "earColor": "#dd6b20", "stripeColor": "#652b19", "scale": 0.60, "opacity": 0.80, "rotation": -6 },
-        { "id": "spot-18", "name": "Кошик із нитками", "x": 0.81, "y": 0.78, "radius": 34, "bodyColor": "#9c721f", "earColor": "#d69e2e", "stripeColor": "#744210", "scale": 0.64, "opacity": 0.82, "rotation": 0 },
-        { "id": "spot-19", "name": "Над комодом", "x": 0.86, "y": 0.42, "radius": 34, "bodyColor": "#2e2742", "earColor": "#4a3f6b", "stripeColor": "#1f1a2e", "scale": 0.64, "opacity": 0.80, "rotation": 5 },
-        { "id": "spot-20", "name": "Правий край комода", "x": 0.93, "y": 0.56, "radius": 34, "bodyColor": "#59330c", "earColor": "#975a16", "stripeColor": "#3d2207", "scale": 0.62, "opacity": 0.82, "rotation": -5 },
-        { "id": "spot-21", "name": "Правий верхній кут", "x": 0.95, "y": 0.16, "radius": 34, "bodyColor": "#2e2742", "earColor": "#4a3f6b", "stripeColor": "#1f1a2e", "scale": 0.64, "opacity": 0.80, "rotation": 4 },
-        { "id": "spot-22", "name": "Правий нижній кут", "x": 0.94, "y": 0.85, "radius": 36, "bodyColor": "#522b09", "earColor": "#744210", "stripeColor": "#381d05", "scale": 0.64, "opacity": 0.80, "rotation": -7 }
+        {
+          "id": "spot-01",
+          "name": "Біля каміна зліва",
+          "x": 0.04,
+          "y": 0.56,
+          "radius": 32,
+          "scale": 0.62,
+          "opacity": 0.82,
+          "rotation": -6
+        },
+        {
+          "id": "spot-02",
+          "name": "Над каміном біля картини",
+          "x": 0.04,
+          "y": 0.36,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.8,
+          "rotation": 5
+        },
+        {
+          "id": "spot-03",
+          "name": "Кошик із дровами",
+          "x": 0.05,
+          "y": 0.9,
+          "radius": 34,
+          "scale": 0.65,
+          "opacity": 0.82,
+          "rotation": -8
+        },
+        {
+          "id": "spot-04",
+          "name": "Біля камінних щипців",
+          "x": 0.09,
+          "y": 0.73,
+          "radius": 30,
+          "scale": 0.6,
+          "opacity": 0.8,
+          "rotation": 4
+        },
+        {
+          "id": "spot-05",
+          "name": "На камінній полиці",
+          "x": 0.08,
+          "y": 0.53,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.82,
+          "rotation": 0
+        },
+        {
+          "id": "spot-06",
+          "name": "Верхня полиця книжкової шафи",
+          "x": 0.19,
+          "y": 0.14,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.82,
+          "rotation": -5
+        },
+        {
+          "id": "spot-07",
+          "name": "Друга полиця шафи",
+          "x": 0.21,
+          "y": 0.24,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.84,
+          "rotation": 3
+        },
+        {
+          "id": "spot-08",
+          "name": "Третя полиця шафи",
+          "x": 0.25,
+          "y": 0.35,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.84,
+          "rotation": -4
+        },
+        {
+          "id": "spot-09",
+          "name": "Четверта полиця шафи",
+          "x": 0.22,
+          "y": 0.45,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.84,
+          "rotation": 6
+        },
+        {
+          "id": "spot-10",
+          "name": "Нижня полиця шафи",
+          "x": 0.27,
+          "y": 0.54,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.84,
+          "rotation": -3
+        },
+        {
+          "id": "spot-11",
+          "name": "Плед на спинці крісла",
+          "x": 0.25,
+          "y": 0.63,
+          "radius": 32,
+          "scale": 0.62,
+          "opacity": 0.8,
+          "rotation": 8
+        },
+        {
+          "id": "spot-12",
+          "name": "Клаптеві подушки у кріслі",
+          "x": 0.28,
+          "y": 0.67,
+          "radius": 32,
+          "scale": 0.62,
+          "opacity": 0.8,
+          "rotation": -6
+        },
+        {
+          "id": "spot-13",
+          "name": "Стосик книг біля крісла",
+          "x": 0.25,
+          "y": 0.81,
+          "radius": 32,
+          "scale": 0.62,
+          "opacity": 0.82,
+          "rotation": 5
+        },
+        {
+          "id": "spot-14",
+          "name": "Лівий візерунковий килим",
+          "x": 0.21,
+          "y": 0.91,
+          "radius": 34,
+          "scale": 0.65,
+          "opacity": 0.78,
+          "rotation": -9
+        },
+        {
+          "id": "spot-15",
+          "name": "Біля дерев'яної вішалки",
+          "x": 0.39,
+          "y": 0.46,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.82,
+          "rotation": 4
+        },
+        {
+          "id": "spot-16",
+          "name": "Підставка для парасольок",
+          "x": 0.39,
+          "y": 0.68,
+          "radius": 30,
+          "scale": 0.6,
+          "opacity": 0.82,
+          "rotation": -5
+        },
+        {
+          "id": "spot-17",
+          "name": "Кошик із пряжею біля вікна",
+          "x": 0.44,
+          "y": 0.7,
+          "radius": 32,
+          "scale": 0.62,
+          "opacity": 0.82,
+          "rotation": 7
+        },
+        {
+          "id": "spot-18",
+          "name": "Під журнальним столиком зліва",
+          "x": 0.45,
+          "y": 0.84,
+          "radius": 32,
+          "scale": 0.62,
+          "opacity": 0.8,
+          "rotation": -4
+        },
+        {
+          "id": "spot-19",
+          "name": "На журнальному столику зліва",
+          "x": 0.49,
+          "y": 0.75,
+          "radius": 28,
+          "scale": 0.55,
+          "opacity": 0.8,
+          "rotation": 3
+        },
+        {
+          "id": "spot-20",
+          "name": "Нижня полиця столика",
+          "x": 0.52,
+          "y": 0.86,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.82,
+          "rotation": -6
+        },
+        {
+          "id": "spot-21",
+          "name": "Картини над вікном зліва",
+          "x": 0.43,
+          "y": 0.14,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.8,
+          "rotation": -3
+        },
+        {
+          "id": "spot-22",
+          "name": "Підвісні гірлянди та трави",
+          "x": 0.56,
+          "y": 0.12,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.8,
+          "rotation": 4
+        },
+        {
+          "id": "spot-23",
+          "name": "Ліва підвісна рослина у вікні",
+          "x": 0.47,
+          "y": 0.31,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.82,
+          "rotation": -7
+        },
+        {
+          "id": "spot-24",
+          "name": "Ліва лава біля вікна",
+          "x": 0.47,
+          "y": 0.56,
+          "radius": 30,
+          "scale": 0.6,
+          "opacity": 0.82,
+          "rotation": 5
+        },
+        {
+          "id": "spot-25",
+          "name": "Кактус на лівому підвіконні",
+          "x": 0.46,
+          "y": 0.48,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.82,
+          "rotation": -4
+        },
+        {
+          "id": "spot-26",
+          "name": "Балконні двері по центру",
+          "x": 0.54,
+          "y": 0.52,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.82,
+          "rotation": 0
+        },
+        {
+          "id": "spot-27",
+          "name": "Дахи міста за вікном зліва",
+          "x": 0.48,
+          "y": 0.41,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.84,
+          "rotation": -5
+        },
+        {
+          "id": "spot-28",
+          "name": "Дахи міста за вікном справа",
+          "x": 0.61,
+          "y": 0.4,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.84,
+          "rotation": 6
+        },
+        {
+          "id": "spot-29",
+          "name": "Права підвісна рослина у вікні",
+          "x": 0.65,
+          "y": 0.31,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.82,
+          "rotation": 7
+        },
+        {
+          "id": "spot-30",
+          "name": "Права лава біля вікна",
+          "x": 0.65,
+          "y": 0.56,
+          "radius": 30,
+          "scale": 0.6,
+          "opacity": 0.82,
+          "rotation": -5
+        },
+        {
+          "id": "spot-31",
+          "name": "Журнальний столик справа",
+          "x": 0.57,
+          "y": 0.76,
+          "radius": 28,
+          "scale": 0.55,
+          "opacity": 0.8,
+          "rotation": -4
+        },
+        {
+          "id": "spot-32",
+          "name": "Центральний килим внизу",
+          "x": 0.56,
+          "y": 0.93,
+          "radius": 34,
+          "scale": 0.65,
+          "opacity": 0.78,
+          "rotation": 9
+        },
+        {
+          "id": "spot-33",
+          "name": "Папороть у нижньому центрі",
+          "x": 0.67,
+          "y": 0.89,
+          "radius": 32,
+          "scale": 0.62,
+          "opacity": 0.8,
+          "rotation": -6
+        },
+        {
+          "id": "spot-34",
+          "name": "Скляна банка та кошик зліва від комода",
+          "x": 0.71,
+          "y": 0.68,
+          "radius": 32,
+          "scale": 0.6,
+          "opacity": 0.82,
+          "rotation": 4
+        },
+        {
+          "id": "spot-35",
+          "name": "Клубки ниток біля валізи",
+          "x": 0.73,
+          "y": 0.73,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.82,
+          "rotation": -8
+        },
+        {
+          "id": "spot-36",
+          "name": "Настінні полиці над комодом",
+          "x": 0.88,
+          "y": 0.25,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.8,
+          "rotation": 3
+        },
+        {
+          "id": "spot-37",
+          "name": "Тарілки на полиці праворуч",
+          "x": 0.89,
+          "y": 0.36,
+          "radius": 28,
+          "scale": 0.55,
+          "opacity": 0.8,
+          "rotation": -3
+        },
+        {
+          "id": "spot-38",
+          "name": "Настільна лампа на комоді",
+          "x": 0.82,
+          "y": 0.54,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.82,
+          "rotation": 5
+        },
+        {
+          "id": "spot-39",
+          "name": "Друкарська машинка на комоді",
+          "x": 0.88,
+          "y": 0.58,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.82,
+          "rotation": -4
+        },
+        {
+          "id": "spot-40",
+          "name": "Свічки під скляним куполом",
+          "x": 0.93,
+          "y": 0.56,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.82,
+          "rotation": 6
+        },
+        {
+          "id": "spot-41",
+          "name": "Верхні шухляди комода",
+          "x": 0.84,
+          "y": 0.66,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.82,
+          "rotation": -5
+        },
+        {
+          "id": "spot-42",
+          "name": "Нижні шухляди комода",
+          "x": 0.91,
+          "y": 0.74,
+          "radius": 30,
+          "scale": 0.58,
+          "opacity": 0.82,
+          "rotation": 4
+        },
+        {
+          "id": "spot-43",
+          "name": "Пальма праворуч біля комода",
+          "x": 0.94,
+          "y": 0.72,
+          "radius": 32,
+          "scale": 0.6,
+          "opacity": 0.8,
+          "rotation": -7
+        },
+        {
+          "id": "spot-44",
+          "name": "Рослина у правому нижньому кутку",
+          "x": 0.91,
+          "y": 0.92,
+          "radius": 34,
+          "scale": 0.64,
+          "opacity": 0.8,
+          "rotation": 8
+        },
+        {
+          "id": "spot-45",
+          "name": "Правий нижній кут сцени",
+          "x": 0.96,
+          "y": 0.94,
+          "radius": 34,
+          "scale": 0.64,
+          "opacity": 0.78,
+          "rotation": -6
+        },
+        {
+          "id": "spot-46",
+          "name": "Підвісна рослина у правому кутку",
+          "x": 0.86,
+          "y": 0.14,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.8,
+          "rotation": 5
+        },
+        {
+          "id": "spot-47",
+          "name": "Картини у правому верхньому кутку",
+          "x": 0.94,
+          "y": 0.11,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.8,
+          "rotation": -4
+        },
+        {
+          "id": "spot-48",
+          "name": "Дзеркала над вікном справа",
+          "x": 0.74,
+          "y": 0.15,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.8,
+          "rotation": 3
+        },
+        {
+          "id": "spot-49",
+          "name": "Лівий нижній кут біля каміна",
+          "x": 0.03,
+          "y": 0.94,
+          "radius": 34,
+          "scale": 0.64,
+          "opacity": 0.78,
+          "rotation": 7
+        },
+        {
+          "id": "spot-50",
+          "name": "По центру над балконом",
+          "x": 0.54,
+          "y": 0.24,
+          "radius": 28,
+          "scale": 0.56,
+          "opacity": 0.8,
+          "rotation": -3
+        }
       ]
     }
   ]

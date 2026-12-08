@@ -3,15 +3,12 @@ import { Camera } from './camera.js';
 import { findCatAtPoint } from './hitDetection.js';
 import { UIManager } from './ui.js';
 import { SoundManager } from './sound.js';
+import { createBackgroundColorSampler } from './colorSampler.js';
 
 const SCENE_WIDTH = 1400;
 const SCENE_HEIGHT = 900;
 
-/**
- * Перемішує пул схованок (Фішер — Єйтс), обирає потрібну кількість
- * і додає помітне випадкове зміщення координат для кожної нової партії.
- */
-function pickRandomCats(spots, count, jitter = 0.035) {
+function pickRandomCats(spots, count, jitter = 0.035, colorSampler = null) {
   const pool = [...spots];
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -21,13 +18,44 @@ function pickRandomCats(spots, count, jitter = 0.035) {
   return pool.slice(0, Math.min(count, pool.length)).map((spot, index) => {
     const offsetX = (Math.random() - 0.5) * 2 * jitter;
     const offsetY = (Math.random() - 0.5) * 2 * jitter;
+    const x = Math.min(0.96, Math.max(0.04, Number((spot.x + offsetX).toFixed(4))));
+    const y = Math.min(0.95, Math.max(0.06, Number((spot.y + offsetY).toFixed(4))));
+
+    const autoColors = colorSampler ? colorSampler(x, y) : null;
 
     return {
       ...spot,
       id: `round-${Date.now()}-${index}-${spot.id}`,
-      x: Math.min(0.96, Math.max(0.04, Number((spot.x + offsetX).toFixed(4)))),
-      y: Math.min(0.95, Math.max(0.06, Number((spot.y + offsetY).toFixed(4))))
+      x,
+      y,
+      bodyColor: autoColors?.bodyColor ?? spot.bodyColor ?? '#4a5568',
+      earColor: autoColors?.earColor ?? spot.earColor ?? '#718096',
+      stripeColor: autoColors?.stripeColor ?? spot.stripeColor ?? '#2d3748'
     };
+  });
+}
+
+function ensureImageLoaded(imgEl, src) {
+  return new Promise((resolve) => {
+    if (imgEl.getAttribute('src') === src && imgEl.complete && imgEl.naturalWidth > 0) {
+      resolve();
+      return;
+    }
+    const onLoad = () => {
+      cleanup();
+      resolve();
+    };
+    const onError = () => {
+      cleanup();
+      resolve();
+    };
+    const cleanup = () => {
+      imgEl.removeEventListener('load', onLoad);
+      imgEl.removeEventListener('error', onError);
+    };
+    imgEl.addEventListener('load', onLoad);
+    imgEl.addEventListener('error', onError);
+    imgEl.src = src;
   });
 }
 
@@ -45,15 +73,21 @@ async function initGame() {
 
   const foundIds = new Set();
   let activeCats = [];
+  let colorSampler = null;
 
-  function startLevel(level) {
+  async function startLevel(level) {
     foundIds.clear();
+    await ensureImageLoaded(sceneImgEl, level.image);
+
+    if (!colorSampler) {
+      colorSampler = createBackgroundColorSampler(sceneImgEl);
+    }
+
     const spots = level.spawnSpots || level.cats || [];
     const count = level.catsPerRound || 10;
     const jitter = level.jitter ?? 0.035;
-    activeCats = pickRandomCats(spots, count, jitter);
+    activeCats = pickRandomCats(spots, count, jitter, colorSampler);
 
-    sceneImgEl.src = level.image;
     ui.initLevel(level.title, activeCats);
     camera.fitToScreen();
   }
@@ -106,7 +140,7 @@ async function initGame() {
   document.getElementById('zoom-out').addEventListener('click', () => camera.zoomCenter(0.8));
   document.getElementById('zoom-reset').addEventListener('click', () => camera.fitToScreen());
 
-  startLevel(currentLevel);
+  await startLevel(currentLevel);
 }
 
 initGame().catch(console.error);
