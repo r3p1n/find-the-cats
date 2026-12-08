@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Знайди всіх котів</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="hud-top">
+    <div class="brand">
+      <span class="brand-icon">🐱</span>
+      <div>
+        <h1 id="level-title">Затишна кімната</h1>
+        <p class="subtitle">Знайди всіх захованих котиків</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="counter-pill" id="counter-pill">
+        <span>Знайдено:</span>
+        <strong id="found-count">0</strong> / <strong id="total-count">10</strong>
+      </div>
+      <button class="btn btn-hint" id="btn-hint" title="Підказка">💡 Підказка</button>
+      <button class="btn btn-icon" id="btn-sound" title="Звук">🔊</button>
+      <button class="btn btn-icon" id="btn-reset" title="Почати знову">🔄</button>
+    </div>
+  </header>
+
+  <main class="viewport" id="viewport">
+    <div class="scene-wrapper" id="scene-wrapper">
+      <div class="scene-container" id="scene-container">
+        <img id="scene-image" src="assets/images/level1.svg" alt="Ілюстрація рівня" draggable="false" />
+        <div class="markers-layer" id="markers-layer"></div>
+        <div class="hint-ring" id="hint-ring"></div>
+      </div>
+    </div>
+
+    <div class="zoom-controls">
+      <button class="btn btn-zoom" id="zoom-in" title="Наблизити">+</button>
+      <button class="btn btn-zoom" id="zoom-out" title="Віддалити">−</button>
+      <button class="btn btn-zoom" id="zoom-reset" title="Скинути масштаб">⟲</button>
+    </div>
+  </main>
+
+  <footer class="hud-bottom">
+    <div class="cats-list" id="cats-list"></div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="win-modal">
+    <div class="modal-card">
+      <div class="modal-emoji">🎉🐾</div>
+      <h2>Усіх котиків знайдено!</h2>
+      <p>Чудова спостережливість! Уся пухнаста компанія в зборі.</p>
+      <button class="btn btn-primary" id="btn-play-again">Зіграти ще раз</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
