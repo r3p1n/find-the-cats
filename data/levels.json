@@ -4,17 +4,26 @@
       "id": "cozy-room",
       "title": "Затишна кімната",
       "image": "assets/images/level1.png",
-      "cats": [
-        { "id": "cat-1", "name": "Сплюх у кріслі", "x": 0.201, "y": 0.642, "radius": 34 },
-        { "id": "cat-2", "name": "Нічний мрійник", "x": 0.475, "y": 0.383, "radius": 32 },
-        { "id": "cat-3", "name": "Чорний ніндзя", "x": 0.126, "y": 0.313, "radius": 32 },
-        { "id": "cat-4", "name": "Малюк у кошику", "x": 0.811, "y": 0.778, "radius": 32 },
-        { "id": "cat-5", "name": "Листяний хамелеон", "x": 0.720, "y": 0.502, "radius": 30 },
-        { "id": "cat-6", "name": "Тінь на комоді", "x": 0.911, "y": 0.458, "radius": 32 },
-        { "id": "cat-7", "name": "Спостерігач на карнизі", "x": 0.339, "y": 0.102, "radius": 30 },
-        { "id": "cat-8", "name": "Пухнастий під столом", "x": 0.566, "y": 0.753, "radius": 32 },
-        { "id": "cat-9", "name": "Книжковий черв'як", "x": 0.130, "y": 0.487, "radius": 32 },
-        { "id": "cat-10", "name": "Кіт-візерунок", "x": 0.318, "y": 0.842, "radius": 34 }
+      "catsPerRound": 10,
+      "spawnSpots": [
+        { "id": "spot-1", "name": "Сплюх у кріслі", "x": 0.201, "y": 0.642, "radius": 34, "bodyColor": "#295282", "earColor": "#3182ce", "stripeColor": "#1e3a5f", "scale": 0.66, "opacity": 0.78, "rotation": -8 },
+        { "id": "spot-2", "name": "Нічний мрійник", "x": 0.475, "y": 0.383, "radius": 32, "bodyColor": "#232d3d", "earColor": "#4a5568", "stripeColor": "#171e29", "scale": 0.62, "opacity": 0.82, "rotation": 0 },
+        { "id": "spot-3", "name": "Чорний ніндзя", "x": 0.126, "y": 0.313, "radius": 32, "bodyColor": "#351e07", "earColor": "#5f370e", "stripeColor": "#241304", "scale": 0.60, "opacity": 0.85, "rotation": 0 },
+        { "id": "spot-4", "name": "Малюк у кошику", "x": 0.811, "y": 0.778, "radius": 32, "bodyColor": "#9c721f", "earColor": "#d69e2e", "stripeColor": "#744210", "scale": 0.64, "opacity": 0.82, "rotation": 0 },
+        { "id": "spot-5", "name": "Листяний хамелеон", "x": 0.720, "y": 0.502, "radius": 30, "bodyColor": "#276749", "earColor": "#48bb78", "stripeColor": "#1c4532", "scale": 0.58, "opacity": 0.82, "rotation": 0 },
+        { "id": "spot-6", "name": "Тінь на комоді", "x": 0.911, "y": 0.458, "radius": 32, "bodyColor": "#59330c", "earColor": "#975a16", "stripeColor": "#3d2207", "scale": 0.62, "opacity": 0.80, "rotation": 5 },
+        { "id": "spot-7", "name": "Спостерігач на карнизі", "x": 0.339, "y": 0.102, "radius": 30, "bodyColor": "#9c6615", "earColor": "#d69e2e", "stripeColor": "#744210", "scale": 0.56, "opacity": 0.82, "rotation": 0 },
+        { "id": "spot-8", "name": "Пухнастий під столом", "x": 0.566, "y": 0.753, "radius": 32, "bodyColor": "#522b09", "earColor": "#744210", "stripeColor": "#381d05", "scale": 0.64, "opacity": 0.82, "rotation": 0 },
+        { "id": "spot-9", "name": "Книжковий черв'як", "x": 0.130, "y": 0.487, "radius": 32, "bodyColor": "#351e07", "earColor": "#5f370e", "stripeColor": "#241304", "scale": 0.60, "opacity": 0.85, "rotation": 0 },
+        { "id": "spot-10", "name": "Кіт-візерунок", "x": 0.318, "y": 0.842, "radius": 34, "bodyColor": "#9e2626", "earColor": "#e53e3e", "stripeColor": "#741b1b", "scale": 0.65, "opacity": 0.78, "rotation": 12 },
+        { "id": "spot-11", "name": "Даховий мандрівник", "x": 0.585, "y": 0.365, "radius": 32, "bodyColor": "#171e29", "earColor": "#2d3748", "stripeColor": "#0f141c", "scale": 0.58, "opacity": 0.84, "rotation": -6 },
+        { "id": "spot-12", "name": "Стіновий привид", "x": 0.945, "y": 0.220, "radius": 32, "bodyColor": "#2e2742", "earColor": "#4a3f6b", "stripeColor": "#221d33", "scale": 0.62, "opacity": 0.76, "rotation": 0 },
+        { "id": "spot-13", "name": "Підвіконний соняшник", "x": 0.365, "y": 0.468, "radius": 30, "bodyColor": "#b7791f", "earColor": "#ecc94b", "stripeColor": "#744210", "scale": 0.58, "opacity": 0.80, "rotation": 4 },
+        { "id": "spot-14", "name": "Нижній бібліотекар", "x": 0.135, "y": 0.665, "radius": 32, "bodyColor": "#351e07", "earColor": "#5f370e", "stripeColor": "#241304", "scale": 0.60, "opacity": 0.85, "rotation": 0 },
+        { "id": "spot-15", "name": "Килимовий акробат", "x": 0.605, "y": 0.865, "radius": 34, "bodyColor": "#a82828", "earColor": "#fc8181", "stripeColor": "#741b1b", "scale": 0.64, "opacity": 0.78, "rotation": -10 },
+        { "id": "spot-16", "name": "Глиняний сторож", "x": 0.722, "y": 0.645, "radius": 30, "bodyColor": "#9c4221", "earColor": "#dd6b20", "stripeColor": "#652b19", "scale": 0.58, "opacity": 0.80, "rotation": 0 },
+        { "id": "spot-17", "name": "Кутовий тихоня", "x": 0.032, "y": 0.860, "radius": 34, "bodyColor": "#522b09", "earColor": "#744210", "stripeColor": "#381d05", "scale": 0.64, "opacity": 0.80, "rotation": 6 },
+        { "id": "spot-18", "name": "Кавовий гурман", "x": 0.455, "y": 0.695, "radius": 30, "bodyColor": "#8c5811", "earColor": "#d69e2e", "stripeColor": "#5f370e", "scale": 0.56, "opacity": 0.82, "rotation": 0 }
       ]
     }
   ]

@@ -158,10 +158,24 @@ body {
   display: block;
 }
 
+.cats-layer,
 .markers-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+.cat-sprite {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cat-sprite.revealed {
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85)) brightness(1.35);
 }
 
 .found-marker {
@@ -184,8 +198,8 @@ body {
 
 .hint-ring {
   position: absolute;
-  width: 110px;
-  height: 110px;
+  width: 100px;
+  height: 100px;
   border: 4px dashed var(--accent);
   border-radius: 50%;
   transform: translate(-50%, -50%);
