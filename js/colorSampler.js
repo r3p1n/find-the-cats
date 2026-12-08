@@ -11,8 +11,11 @@ function rgbToHex(r, g, b) {
   );
 }
 
-function shiftRgb(r, g, b, delta) {
-  return [r + delta, g + delta, b + delta];
+/**
+ * Пропорційно змінює яскравість кожного каналу (зберігаючи відтінок кольору).
+ */
+function scaleChannels(r, g, b, factor) {
+  return [r * factor, g * factor, b * factor];
 }
 
 /**
@@ -33,7 +36,7 @@ export function createBackgroundColorSampler(imgElement) {
     try {
       const centerX = Math.floor(normX * width);
       const centerY = Math.floor(normY * height);
-      const patchRadius = Math.max(4, Math.round(Math.min(width, height) * 0.015));
+      const patchRadius = Math.max(6, Math.round(Math.min(width, height) * 0.02));
 
       const x0 = Math.max(0, centerX - patchRadius);
       const y0 = Math.max(0, centerY - patchRadius);
@@ -59,9 +62,9 @@ export function createBackgroundColorSampler(imgElement) {
 
       if (count === 0) {
         return {
-          bodyColor: '#4a5568',
-          earColor: '#718096',
-          stripeColor: '#2d3748'
+          bodyColor: '#6b4f3b',
+          earColor: '#8c6a52',
+          stripeColor: '#4a3527'
         };
       }
 
@@ -69,15 +72,23 @@ export function createBackgroundColorSampler(imgElement) {
       const avgG = sumG / count;
       const avgB = sumB / count;
 
-      // Оцінюємо яскравість ділянки: темний фон трохи висвітлюємо, світлий — затемнюємо
-      const luminance = 0.2126 * avgR + 0.7152 * avgG + 0.0722 * avgB;
-      const bodyDelta = luminance < 90 ? 18 : luminance > 180 ? -22 : -10;
-      const stripeDelta = luminance < 90 ? 34 : -36;
-      const earDelta = luminance < 90 ? 28 : -16;
+      // Якщо пікселі майже сірі (різниця каналів мала), додаємо теплий відтінок кімнати
+      const maxCh = Math.max(avgR, avgG, avgB);
+      const minCh = Math.min(avgR, avgG, avgB);
+      const isNearGray = maxCh - minCh < 10;
 
-      const [bR, bG, bB] = shiftRgb(avgR, avgG, avgB, bodyDelta);
-      const [sR, sG, sB] = shiftRgb(avgR, avgG, avgB, stripeDelta);
-      const [eR, eG, eB] = shiftRgb(avgR, avgG, avgB, earDelta);
+      const baseR = isNearGray ? avgR * 1.08 + 10 : avgR;
+      const baseG = isNearGray ? avgG * 0.98 + 4 : avgG;
+      const baseB = isNearGray ? avgB * 0.88 : avgB;
+
+      const luminance = 0.2126 * baseR + 0.7152 * baseG + 0.0722 * baseB;
+      const bodyFactor = luminance < 90 ? 1.22 : luminance > 180 ? 0.84 : 0.92;
+      const stripeFactor = luminance < 90 ? 1.42 : 0.72;
+      const earFactor = luminance < 90 ? 1.32 : 0.88;
+
+      const [bR, bG, bB] = scaleChannels(baseR, baseG, baseB, bodyFactor);
+      const [sR, sG, sB] = scaleChannels(baseR, baseG, baseB, stripeFactor);
+      const [eR, eG, eB] = scaleChannels(baseR, baseG, baseB, earFactor);
 
       return {
         bodyColor: rgbToHex(bR, bG, bB),
@@ -85,11 +96,10 @@ export function createBackgroundColorSampler(imgElement) {
         stripeColor: rgbToHex(sR, sG, sB)
       };
     } catch {
-      // Фолбек, якщо canvas заблоковано політикою безпеки
       return {
-        bodyColor: '#4a5568',
-        earColor: '#718096',
-        stripeColor: '#2d3748'
+        bodyColor: '#6b4f3b',
+        earColor: '#8c6a52',
+        stripeColor: '#4a3527'
       };
     }
   };
