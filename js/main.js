@@ -8,10 +8,10 @@ const SCENE_WIDTH = 1400;
 const SCENE_HEIGHT = 900;
 
 /**
- * Повертає випадкову вибірку з масиву схованок (алгоритм Фішера — Єйтса)
- * і додає легке випадкове зміщення координат, щоб коти не стояли піксель-в-піксель однаково.
+ * Перемішує пул схованок (Фішер — Єйтс), обирає потрібну кількість
+ * і додає помітне випадкове зміщення координат для кожної нової партії.
  */
-function pickRandomCats(spots, count) {
+function pickRandomCats(spots, count, jitter = 0.035) {
   const pool = [...spots];
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -19,19 +19,20 @@ function pickRandomCats(spots, count) {
   }
 
   return pool.slice(0, Math.min(count, pool.length)).map((spot, index) => {
-    const jitterX = (Math.random() - 0.5) * 0.012;
-    const jitterY = (Math.random() - 0.5) * 0.012;
+    const offsetX = (Math.random() - 0.5) * 2 * jitter;
+    const offsetY = (Math.random() - 0.5) * 2 * jitter;
+
     return {
       ...spot,
-      id: `active-cat-${index}-${spot.id}`,
-      x: Math.min(0.97, Math.max(0.03, spot.x + jitterX)),
-      y: Math.min(0.96, Math.max(0.05, spot.y + jitterY))
+      id: `round-${Date.now()}-${index}-${spot.id}`,
+      x: Math.min(0.96, Math.max(0.04, Number((spot.x + offsetX).toFixed(4)))),
+      y: Math.min(0.95, Math.max(0.06, Number((spot.y + offsetY).toFixed(4))))
     };
   });
 }
 
 async function initGame() {
-  const levels = await loadLevels();
+  const levels = await loadLevels('./data/levels.json?v=' + Date.now());
   const currentLevel = levels[0];
 
   const viewportEl = document.getElementById('viewport');
@@ -49,7 +50,8 @@ async function initGame() {
     foundIds.clear();
     const spots = level.spawnSpots || level.cats || [];
     const count = level.catsPerRound || 10;
-    activeCats = pickRandomCats(spots, count);
+    const jitter = level.jitter ?? 0.035;
+    activeCats = pickRandomCats(spots, count, jitter);
 
     sceneImgEl.src = level.image;
     ui.initLevel(level.title, activeCats);
