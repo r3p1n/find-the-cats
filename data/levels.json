@@ -3,7 +3,7 @@
     {
       "id": "cozy-room",
       "title": "Затишна кімната",
-      "image": "assets/images/level1.png",
+      "image": "assets/images/level1.jpeg",
       "catsPerRound": 10,
       "jitter": 0.035,
       "spawnSpots": [
