@@ -99,6 +99,34 @@ body {
   transform: scale(0.95);
 }
 
+select.btn,
+#level-select {
+  color-scheme: dark;
+  background-color: #272232;
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding-right: 10px;
+}
+
+select.btn:hover,
+#level-select:hover,
+#level-select:focus {
+  background-color: #322c40;
+  color: var(--text-main);
+  outline: none;
+}
+
+#level-select option {
+  background-color: #272232;
+  color: var(--text-main);
+}
+
+#level-select option:checked,
+#level-select option:hover {
+  background-color: #3d354e;
+  color: var(--text-main);
+}
+
 .btn-hint {
   background: rgba(246, 173, 85, 0.18);
   border-color: rgba(246, 173, 85, 0.45);
