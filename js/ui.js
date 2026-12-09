@@ -9,6 +9,21 @@ export class UIManager {
     this.hintRingEl = document.getElementById('hint-ring');
     this.winModalEl = document.getElementById('win-modal');
     this.soundBtnEl = document.getElementById('btn-sound');
+    this.levelSelectEl = document.getElementById('level-select');
+  }
+
+  setLevels(levels, activeIndex = 0) {
+    if (!this.levelSelectEl) return;
+
+    this.levelSelectEl.innerHTML = levels
+      .map((level, index) => `<option value="${index}">${index + 1}. ${level.title}</option>`)
+      .join('');
+    this.setActiveLevelIndex(activeIndex);
+  }
+
+  setActiveLevelIndex(index) {
+    if (!this.levelSelectEl) return;
+    this.levelSelectEl.value = String(index);
   }
 
   initLevel(title, cats) {
@@ -16,7 +31,7 @@ export class UIManager {
     this.foundCountEl.textContent = '0';
     this.totalCountEl.textContent = String(cats.length);
     this.markersLayerEl.innerHTML = '';
-    this.winModalEl.classList.add('hidden');
+    this.hideWinModal();
     this.hintRingEl.classList.remove('active');
 
     this._renderCatsOnScene(cats);
@@ -110,6 +125,10 @@ export class UIManager {
     setTimeout(() => {
       this.winModalEl.classList.remove('hidden');
     }, 550);
+  }
+
+  hideWinModal() {
+    this.winModalEl.classList.add('hidden');
   }
 
   updateSoundIcon(enabled) {

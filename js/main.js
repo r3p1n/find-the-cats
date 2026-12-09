@@ -61,7 +61,11 @@ function ensureImageLoaded(imgEl, src) {
 
 async function initGame() {
   const levels = await loadLevels('./data/levels.json?v=' + Date.now());
-  const currentLevel = levels[0];
+  if (!Array.isArray(levels) || levels.length === 0) {
+    throw new Error('Не вдалося завантажити рівні з data/levels.json');
+  }
+
+  let currentLevelIndex = 0;
 
   const viewportEl = document.getElementById('viewport');
   const wrapperEl = document.getElementById('scene-wrapper');
@@ -75,19 +79,23 @@ async function initGame() {
   let activeCats = [];
   let colorSampler = null;
 
-  async function startLevel(level) {
+  ui.setLevels(levels, currentLevelIndex);
+
+  async function startLevel(index = currentLevelIndex) {
+    const safeIndex = ((index % levels.length) + levels.length) % levels.length;
+    currentLevelIndex = safeIndex;
+    const level = levels[currentLevelIndex];
+
     foundIds.clear();
     await ensureImageLoaded(sceneImgEl, level.image);
-
-    if (!colorSampler) {
-      colorSampler = createBackgroundColorSampler(sceneImgEl);
-    }
+    colorSampler = createBackgroundColorSampler(sceneImgEl);
 
     const spots = level.spawnSpots || level.cats || [];
     const count = level.catsPerRound || 10;
     const jitter = level.jitter ?? 0.035;
     activeCats = pickRandomCats(spots, count, jitter, colorSampler);
 
+    ui.setActiveLevelIndex(currentLevelIndex);
     ui.initLevel(level.title, activeCats);
     camera.fitToScreen();
   }
@@ -114,6 +122,23 @@ async function initGame() {
     }
   };
 
+  const levelSelectEl = document.getElementById('level-select');
+  if (levelSelectEl) {
+    levelSelectEl.addEventListener('change', (e) => {
+      const nextIndex = Number(e.target.value);
+      if (!Number.isNaN(nextIndex)) {
+        startLevel(nextIndex);
+      }
+    });
+  }
+
+  const nextLevelBtn = document.getElementById('btn-next-level');
+  if (nextLevelBtn) {
+    nextLevelBtn.addEventListener('click', () => {
+      startLevel(currentLevelIndex + 1);
+    });
+  }
+
   document.getElementById('btn-hint').addEventListener('click', () => {
     const remaining = activeCats.filter((c) => !foundIds.has(c.id));
     if (remaining.length === 0) return;
@@ -129,18 +154,18 @@ async function initGame() {
   });
 
   document.getElementById('btn-reset').addEventListener('click', () => {
-    startLevel(currentLevel);
+    startLevel(currentLevelIndex);
   });
 
   document.getElementById('btn-play-again').addEventListener('click', () => {
-    startLevel(currentLevel);
+    startLevel(currentLevelIndex + 1);
   });
 
   document.getElementById('zoom-in').addEventListener('click', () => camera.zoomCenter(1.25));
   document.getElementById('zoom-out').addEventListener('click', () => camera.zoomCenter(0.8));
   document.getElementById('zoom-reset').addEventListener('click', () => camera.fitToScreen());
 
-  await startLevel(currentLevel);
+  await startLevel(currentLevelIndex);
 }
 
 initGame().catch(console.error);

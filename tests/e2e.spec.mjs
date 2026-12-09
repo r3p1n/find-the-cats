@@ -130,4 +130,94 @@ test.describe('Гра «Знайди кота» — E2E сценарії', () =>
 
     expect(pageErrors).toEqual([]);
   });
+
+  test('завершення раунду відкриває модальне вікно перемоги та дозволяє почати гру знову', async ({ page }) => {
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err));
+
+    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+
+    const sprites = page.locator('#cats-layer .cat-sprite');
+    await expect(sprites.first()).toBeVisible({ timeout: 10000 });
+
+    const totalText = await page.locator('#total-count').textContent();
+    const totalCats = Number(totalText);
+    const spriteCount = await sprites.count();
+
+    expect(totalCats).toBeGreaterThan(0);
+    expect(spriteCount).toBe(totalCats);
+
+    for (let i = 0; i < spriteCount; i++) {
+      await sprites.nth(i).click({ force: true });
+      await expect(page.locator('#found-count')).toHaveText(String(i + 1), { timeout: 5000 });
+    }
+
+    // У UIManager.showWinModal() є затримка 550 мс перед зняттям класу `hidden`
+    const winModal = page.locator('#win-modal');
+    await expect(winModal).toBeVisible({ timeout: 5000 });
+    await expect(winModal).not.toHaveClass(/hidden/);
+
+    // Перевіряємо скидання раунду через кнопку в модальному вікні
+    const playAgainBtn = page.locator('#btn-play-again');
+    await expect(playAgainBtn).toBeVisible({ timeout: 5000 });
+    await playAgainBtn.click();
+
+    await expect(winModal).toHaveClass(/hidden/, { timeout: 5000 });
+    await expect(page.locator('#found-count')).toHaveText('0', { timeout: 5000 });
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('перемикання локацій оновлює назву рівня, фон та котів на сцені', async ({ page }) => {
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err));
+
+    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+
+    const levelSelect = page.locator('#level-select');
+    const nextLevelBtn = page.locator('#btn-next-level');
+    const levelTitle = page.locator('#level-title');
+    const sceneImage = page.locator('#scene-image');
+    const foundCount = page.locator('#found-count');
+    const sprites = page.locator('#cats-layer .cat-sprite');
+
+    await expect(levelSelect).toBeVisible({ timeout: 10000 });
+    await expect(sprites.first()).toBeVisible({ timeout: 10000 });
+
+    const initialTitle = await levelTitle.textContent();
+    const initialSrc = await sceneImage.getAttribute('src');
+
+    // Клікаємо одного кота на першій локації, щоб переконатися у скиданні прогресу при зміні рівня
+    await sprites.first().click({ force: true });
+    await expect(foundCount).toHaveText('1', { timeout: 5000 });
+
+    // Перемикаємо на 2-гу локацію через #level-select
+    await levelSelect.selectOption('1');
+
+    await expect(levelTitle).not.toHaveText(initialTitle ?? '', { timeout: 10000 });
+    await expect.poll(async () => await sceneImage.getAttribute('src'), { timeout: 10000 })
+      .not.toBe(initialSrc);
+    await expect(foundCount).toHaveText('0', { timeout: 5000 });
+    await expect(sprites.first()).toBeVisible({ timeout: 10000 });
+
+    const secondTitle = await levelTitle.textContent();
+    const secondSrc = await sceneImage.getAttribute('src');
+
+    // Перемикаємо далі через кнопку «Наступна локація»
+    await nextLevelBtn.click();
+
+    await expect(levelTitle).not.toHaveText(secondTitle ?? '', { timeout: 10000 });
+    await expect.poll(async () => await sceneImage.getAttribute('src'), { timeout: 10000 })
+      .not.toBe(secondSrc);
+    await expect(foundCount).toHaveText('0', { timeout: 5000 });
+    await expect(sprites.first()).toBeVisible({ timeout: 10000 });
+
+    // Повертаємось на 1-шу локацію через селектор
+    await levelSelect.selectOption('0');
+    await expect(levelTitle).toHaveText(initialTitle ?? '', { timeout: 10000 });
+    await expect.poll(async () => await sceneImage.getAttribute('src'), { timeout: 10000 })
+      .toBe(initialSrc);
+
+    expect(pageErrors).toEqual([]);
+  });
 });

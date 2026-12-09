@@ -17,13 +17,15 @@
     </div>
 
     <div class="controls">
+      <select class="btn" id="level-select" aria-label="Вибір локації" title="Вибір локації"></select>
+      <button class="btn btn-icon" id="btn-next-level" type="button" title="Наступна локація">⏭️</button>
       <div class="counter-pill" id="counter-pill">
         <span>Знайдено:</span>
         <strong id="found-count">0</strong> / <strong id="total-count">10</strong>
       </div>
-      <button class="btn btn-hint" id="btn-hint" title="Підказка">💡 Підказка</button>
-      <button class="btn btn-icon" id="btn-sound" title="Звук">🔊</button>
-      <button class="btn btn-icon" id="btn-reset" title="Нова розстановка">🔄</button>
+      <button class="btn btn-hint" id="btn-hint" type="button" title="Підказка">💡 Підказка</button>
+      <button class="btn btn-icon" id="btn-sound" type="button" title="Звук">🔊</button>
+      <button class="btn btn-icon" id="btn-reset" type="button" title="Нова розстановка">🔄</button>
     </div>
   </header>
 
@@ -38,9 +40,9 @@
     </div>
 
     <div class="zoom-controls">
-      <button class="btn btn-zoom" id="zoom-in" title="Наблизити">+</button>
-      <button class="btn btn-zoom" id="zoom-out" title="Віддалити">−</button>
-      <button class="btn btn-zoom" id="zoom-reset" title="Скинути масштаб">⟲</button>
+      <button class="btn btn-zoom" id="zoom-in" type="button" title="Наблизити">+</button>
+      <button class="btn btn-zoom" id="zoom-out" type="button" title="Віддалити">−</button>
+      <button class="btn btn-zoom" id="zoom-reset" type="button" title="Скинути масштаб">⟲</button>
     </div>
   </main>
 
@@ -52,8 +54,8 @@
     <div class="modal-card">
       <div class="modal-emoji">🎉🐾</div>
       <h2>Усіх котиків знайдено!</h2>
-      <p>Чудова спостережливість! Натисни нижче, щоб котики сховалися в нових місцях.</p>
-      <button class="btn btn-primary" id="btn-play-again">Зіграти ще раз</button>
+      <p>Чудова спостережливість! Натисни нижче, щоб перейти до наступної локації або почати новий раунд.</p>
+      <button class="btn btn-primary" id="btn-play-again" type="button">Зіграти ще раз</button>
     </div>
   </div>
 
