@@ -117,14 +117,15 @@ select.btn:hover,
 }
 
 #level-select option {
-  background-color: #272232;
-  color: var(--text-main);
+  background-color: #ffffff;
+  color: #1e1b24;
+  font-weight: 600;
 }
 
 #level-select option:checked,
 #level-select option:hover {
-  background-color: #3d354e;
-  color: var(--text-main);
+  background-color: #f6ad55;
+  color: #1a202c;
 }
 
 .btn-hint {
