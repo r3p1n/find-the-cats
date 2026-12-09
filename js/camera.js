@@ -89,6 +89,10 @@ export class Camera {
   _bindEvents() {
     this.viewport.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.target instanceof Element && e.target.closest('button, .btn-zoom, .controls, .zoom-controls')) {
+        return;
+      }
+
       this.isDragging = true;
       this.dragMoved = false;
       this.startX = e.clientX - this.x;

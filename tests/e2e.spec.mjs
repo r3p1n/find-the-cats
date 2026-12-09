@@ -90,60 +90,44 @@ test.describe('Гра «Знайди кота» — E2E сценарії', () =>
   test('кнопки зуму змінюють та скидають масштаб сцени', async ({ page }) => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err));
-    page.on('console', (msg) => {
-      if (msg.type() === 'error') console.error('CONSOLE ERROR:', msg.text());
-    });
 
     await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
 
     const wrapper = page.locator('#scene-wrapper');
-    const zoomInBtn = page.locator('#zoom-in');
     await expect(wrapper).toBeVisible({ timeout: 10000 });
-    await expect(zoomInBtn).toBeVisible({ timeout: 10000 });
 
-    const btnInfo = await zoomInBtn.evaluate((btn) => {
-      const r = btn.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
-      const topEl = document.elementFromPoint(cx, cy);
-      return {
-        rect: { left: r.left, top: r.top, width: r.width, height: r.height },
-        disabled: btn.disabled,
-        topElementTag: topEl?.tagName,
-        topElementId: topEl?.id,
-        topElementClass: topEl?.className
-      };
-    });
-    console.log('ZOOM-IN HIT INFO:', btnInfo);
+    const readTransform = () => wrapper.evaluate((el) => el.style.transform);
+    const parseScale = (transformStr) => {
+      const match = transformStr.match(/scale\(([^)]+)\)/);
+      return match ? Number(match[1]) : null;
+    };
 
-    const beforeTransform = await wrapper.evaluate((el) => el.style.transform);
-    console.log('BEFORE TRANSFORM:', beforeTransform);
+    await expect.poll(async () => parseScale(await readTransform()), { timeout: 5000 }).not.toBeNull();
+    const initialTransform = await readTransform();
+    const initialScale = parseScale(initialTransform);
 
-    const eventsPromise = zoomInBtn.evaluate((btn) => {
-      const fired = [];
-      const names = ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'];
-      const handlers = names.map((name) => {
-        const fn = () => fired.push(name);
-        btn.addEventListener(name, fn);
-        return [name, fn];
-      });
+    await page.locator('#zoom-in').click();
+    await expect
+      .poll(async () => {
+        const currentScale = parseScale(await readTransform());
+        return currentScale !== null && currentScale > initialScale;
+      }, { timeout: 5000 })
+      .toBe(true);
+    const zoomedInScale = parseScale(await readTransform());
 
-      return new Promise((resolve) => {
-        setTimeout(() => {
-          for (const [name, fn] of handlers) btn.removeEventListener(name, fn);
-          resolve(fired);
-        }, 500);
-      });
-    });
+    await page.locator('#zoom-out').click();
+    await expect
+      .poll(async () => {
+        const currentScale = parseScale(await readTransform());
+        return currentScale !== null && currentScale < zoomedInScale;
+      }, { timeout: 5000 })
+      .toBe(true);
 
-    await zoomInBtn.click();
-    const firedEvents = await eventsPromise;
-    console.log('EVENTS ON #zoom-in:', firedEvents);
+    await page.locator('#zoom-reset').click();
+    await expect
+      .poll(async () => await readTransform(), { timeout: 5000 })
+      .toBe(initialTransform);
 
-    const afterTransform = await wrapper.evaluate((el) => el.style.transform);
-    console.log('AFTER TRANSFORM:', afterTransform);
-
-    expect(afterTransform).not.toBe(beforeTransform);
     expect(pageErrors).toEqual([]);
   });
 });
